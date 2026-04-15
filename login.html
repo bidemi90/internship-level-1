@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura Finance</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+    <link
+      rel="stylesheet"
+      href="./bootstrap-icons-1.13.1/bootstrap-icons.css"
+    />
+  </head>
+  <body>
+    <nav>
+      <div class="logo">
+        <a class="logo manrope_font" href="./index.html">Aura Finance</a>
+      </div>
+      <div class="nav_links manrope_font">
+        <a href="./Solutions.html">Solutions</a>
+        <a href="./Insights.html">Insights</a>
+        <a href="./About.html">About</a>
+      </div>
+      <div class="get_started">
+        <button id="get_started_button">Get Started</button>
+        <aside id="nav_aside" class="nav_aside">
+          <a href="./login.html">login</a>
+          <a href="./signup.html">Sign Up</a>
+        </aside>
+      </div>
+    </nav>
+
+    <section class="signup_section1">
+      <div class="signup_section1_iconholder">
+        <i class="bi bi-bank"></i>
+      </div>
+      <div class="signup_section1_text">
+        <h1 class="manrope_font">Welcome Back</h1>
+        <p>Access your digital estate ledger.</p>
+      </div>
+
+      <form class="signup_section1_form" action="">
+        <p class="manrope_font">Email Address</p>
+        <input
+          id="login_email"
+          type="email"
+          placeholder="Email Address"
+          required
+        />
+        <p class="manrope_font">Password</p>
+        <input
+          id="login_password"
+          type="password"
+          placeholder="Password"
+          required
+        />
+
+        <button id="login_submitbutton" type="submit">Sign In</button>
+      </form>
+      <p class="Already_haveaccount">
+        Don't have an account?
+        <a href="./signup.html"> Register for Private Access</a>
+      </p>
+    </section>
+
+    <footer>
+      <div class="footerboxsection">
+        <div>
+          <p>Aura Finance</p>
+          <p>
+            The premier destination for high-net-worth portfolio optimization
+            and generational wealth management.
+          </p>
+        </div>
+        <div>
+          <p>Company</p>
+          <p>About Us</p>
+          <p>Careers</p>
+          <p>Press</p>
+        </div>
+        <div>
+          <p>Support</p>
+          <p>Help Center</p>
+          <p>Contact</p>
+          <p>Status</p>
+        </div>
+        <div>
+          <p>Legal</p>
+          <p>Privacy Policy</p>
+          <p>Terms of Service</p>
+          <p>Security</p>
+          <p>Cookie Settings</p>
+        </div>
+      </div>
+
+      <hr />
+
+      <p>
+        © 2024 Aura Finance. All rights reserved. Member SIPC. Investment
+        products are not FDIC insured and may lose value.
+      </p>
+    </footer>
+  </body>
+</html>
+
+<script src="./script.js"></script>
+<script>
+  let login_submitbutton = document.getElementById("login_submitbutton");
+  login_submitbutton.addEventListener("click", function (event) {
+    event.preventDefault();
+
+    let login_email = document.getElementById("login_email").value;
+    let login_password = document.getElementById("login_password").value;
+
+    let userdetails = JSON.parse(localStorage.getItem("userdetails")) || [];
+    let userFound = userdetails.find((user) => user.email === login_email);
+    if (userFound) {
+      if (userFound.password === login_password) {
+        alert("Login successful!");
+        window.location.href = "./dashboard.html";
+      } else {
+        alert("Incorrect password. Please try again.");
+      }
+    } else {
+      alert("No account found with this email. Please sign up.");
+    }
+  });
+</script>
